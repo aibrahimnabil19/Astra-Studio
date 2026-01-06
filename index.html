@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>Astra Studio : Build products people feel</title>
+  <meta name="description" content="Astra Studio is a fictional creative+engineering studio. A polished demo website with animations and interactions in vanilla HTML/CSS/JS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- System font stack is great, but a subtle modern font helps the “impress” factor -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient background canvas -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Top progress bar -->
+  <div class="progress" aria-hidden="true">
+    <div class="progress__bar" id="progressBar"></div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Astra Studio home">
+        <span class="brand__mark" aria-hidden="true">
+          <!-- little star mark -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 2l1.7 6.2L20 10l-6.3 1.8L12 18l-1.7-6.2L4 10l6.3-1.8L12 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">Astra Studio</span>
+        <span class="pill pill--ghost">v1 demo</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span class="nav__toggleLines" aria-hidden="true"></span>
+        </button>
+
+        <div class="nav__links" id="navLinks">
+          <a class="nav__link" href="#work">Work</a>
+          <a class="nav__link" href="#services">Services</a>
+          <a class="nav__link" href="#process">Process</a>
+          <a class="nav__link" href="#pricing">Pricing</a>
+          <a class="nav__link" href="#faq">FAQ</a>
+          <a class="nav__link" href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="commandBtn" type="button" aria-label="Open command palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h10M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="icon-btn__hint">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+          <span class="icon-btn__text" id="themeText">Dark</span>
+        </button>
+
+        <button class="btn btn--primary" id="openModal" type="button">
+          Launch Demo
+          <span class="btn__spark" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <div class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Crafted design + engineering
+          </div>
+
+          <h1 class="hero__title">
+            Build products<br/>
+            <span class="text-grad">people feel.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            A high-polish, fast-loading website demo built with zero frameworks.
+            Smooth motion, accessible UI, and delightful micro-interactions.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#work">
+              Explore Work
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--soft" href="#contact">Get a quote</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <div class="stat__num"><span data-counter="98">0</span>%</div>
+              <div class="stat__label">Perf-ready build</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num"><span data-counter="12">0</span> days</div>
+              <div class="stat__label">Typical MVP</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num"><span data-counter="24">0</span>/7</div>
+              <div class="stat__label">Reliable support</div>
+            </div>
+          </div>
+
+          <div class="hero__chips">
+            <span class="chip">Vanilla JS</span>
+            <span class="chip">Responsive</span>
+            <span class="chip">A11y-first</span>
+            <span class="chip">No dependencies</span>
+          </div>
+        </div>
+
+        <div class="hero__card reveal" aria-hidden="false">
+          <div class="glass">
+            <div class="glass__top">
+              <div class="traffic" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="glass__title">Realtime Pulse</div>
+              <div class="pill pill--live">
+                <span class="pulse" aria-hidden="true"></span>
+                Live
+              </div>
+            </div>
+
+            <div class="glass__body">
+              <div class="meter">
+                <div class="meter__row">
+                  <div class="meter__label">Delight</div>
+                  <div class="meter__bar"><span style="--w: 86%"></span></div>
+                  <div class="meter__val">86</div>
+                </div>
+                <div class="meter__row">
+                  <div class="meter__label">Clarity</div>
+                  <div class="meter__bar"><span style="--w: 92%"></span></div>
+                  <div class="meter__val">92</div>
+                </div>
+                <div class="meter__row">
+                  <div class="meter__label">Speed</div>
+                  <div class="meter__bar"><span style="--w: 95%"></span></div>
+                  <div class="meter__val">95</div>
+                </div>
+              </div>
+
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <div class="mini-card__k">Build</div>
+                  <div class="mini-card__v">Design systems</div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card__k">Ship</div>
+                  <div class="mini-card__v">MVP in weeks</div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card__k">Grow</div>
+                  <div class="mini-card__v">Conversion UX</div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card__k">Scale</div>
+                  <div class="mini-card__v">Perf + a11y</div>
+                </div>
+              </div>
+
+              <div class="signal" aria-label="Signal chart">
+                <div class="signal__line" id="signalLine"></div>
+                <div class="signal__legend">
+                  <span class="dot dot--a"></span> Engagement
+                  <span class="dot dot--b"></span> Retention
+                </div>
+              </div>
+
+              <div class="note">
+                Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> for the command palette.
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__glow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Trusted by">
+        <div class="marquee__track">
+          <span>NovaPay</span><span>OrbitOS</span><span>Helio Health</span><span>Quanta Cloud</span><span>ZenCart</span>
+          <span>NovaPay</span><span>OrbitOS</span><span>Helio Health</span><span>Quanta Cloud</span><span>ZenCart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Selected work</h2>
+          <p>Filterable case studies, with hover depth + crisp layout rhythm.</p>
+        </div>
+
+        <div class="filters reveal" role="tablist" aria-label="Work filters">
+          <button class="pill pill--tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="pill pill--tab" data-filter="product" role="tab" aria-selected="false">Product</button>
+          <button class="pill pill--tab" data-filter="brand" role="tab" aria-selected="false">Brand</button>
+          <button class="pill pill--tab" data-filter="growth" role="tab" aria-selected="false">Growth</button>
+        </div>
+
+        <div class="cards cards--work">
+          <article class="card reveal" data-category="product">
+            <div class="card__top">
+              <span class="pill pill--soft">Product</span>
+              <span class="pill pill--ghost">Web app</span>
+            </div>
+            <h3>OrbitOS Dashboard</h3>
+            <p>Metrics-first UI with intentional motion and accessibility baked in.</p>
+            <div class="card__meta">
+              <span>+38% activation</span><span>AA a11y</span><span>2.1s LCP</span>
+            </div>
+            <div class="card__footer">
+              <button class="link" data-toast="Opened: OrbitOS (demo)">
+                View story
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card reveal" data-category="growth">
+            <div class="card__top">
+              <span class="pill pill--soft">Growth</span>
+              <span class="pill pill--ghost">Landing</span>
+            </div>
+            <h3>NovaPay Launch</h3>
+            <p>Conversion-focused hero, pricing clarity, and fast performance.</p>
+            <div class="card__meta">
+              <span>+22% CVR</span><span>SEO-ready</span><span>Schema</span>
+            </div>
+            <div class="card__footer">
+              <button class="link" data-toast="Opened: NovaPay (demo)">
+                View story
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card reveal" data-category="brand">
+            <div class="card__top">
+              <span class="pill pill--soft">Brand</span>
+              <span class="pill pill--ghost">System</span>
+            </div>
+            <h3>Helio Health Identity</h3>
+            <p>A calm, clinical visual language paired with human warmth.</p>
+            <div class="card__meta">
+              <span>Design tokens</span><span>Guidelines</span><span>Icon set</span>
+            </div>
+            <div class="card__footer">
+              <button class="link" data-toast="Opened: Helio (demo)">
+                View story
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card reveal" data-category="product">
+            <div class="card__top">
+              <span class="pill pill--soft">Product</span>
+              <span class="pill pill--ghost">Mobile</span>
+            </div>
+            <h3>ZenCart Checkout</h3>
+            <p>Fewer steps, clearer trust signals, smoother payment flow.</p>
+            <div class="card__meta">
+              <span>-17% drop-off</span><span>Faster forms</span><span>PCI flow</span>
+            </div>
+            <div class="card__footer">
+              <button class="link" data-toast="Opened: ZenCart (demo)">
+                View story
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>What we do</h2>
+          <p>Three lanes. One goal: ship something you’re proud to show.</p>
+        </div>
+
+        <div class="cards cards--3">
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">✦</div>
+            <h3>Design systems</h3>
+            <p>Tokens, components, and documentation that keep teams fast and consistent.</p>
+            <ul class="checklist">
+              <li>Color + typography scales</li>
+              <li>Reusable UI components</li>
+              <li>Accessibility standards</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">⌁</div>
+            <h3>MVP engineering</h3>
+            <p>Build the minimum lovable product—then iterate with real user data.</p>
+            <ul class="checklist">
+              <li>Frontend architecture</li>
+              <li>Performance budgets</li>
+              <li>Analytics events</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">⟡</div>
+            <h3>Growth UX</h3>
+            <p>Messaging, pricing, and flows optimized for conversion without feeling salesy.</p>
+            <ul class="checklist">
+              <li>A/B test plans</li>
+              <li>High-intent landing pages</li>
+              <li>Retention loops</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Our process</h2>
+          <p>Fast, deliberate, and surprisingly calm.</p>
+        </div>
+
+        <div class="timeline reveal" role="list">
+          <div class="step" role="listitem">
+            <div class="step__badge">01</div>
+            <div class="step__body">
+              <h3>Clarity sprint</h3>
+              <p>We define the problem, audience, and “what success looks like.”</p>
+              <div class="step__tags">
+                <span class="chip chip--soft">Goals</span>
+                <span class="chip chip--soft">Audience</span>
+                <span class="chip chip--soft">Scope</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" role="listitem">
+            <div class="step__badge">02</div>
+            <div class="step__body">
+              <h3>Design + prototype</h3>
+              <p>We explore directions, then lock a system that’s easy to build and extend.</p>
+              <div class="step__tags">
+                <span class="chip chip--soft">Wireframes</span>
+                <span class="chip chip--soft">Tokens</span>
+                <span class="chip chip--soft">Prototype</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" role="listitem">
+            <div class="step__badge">03</div>
+            <div class="step__body">
+              <h3>Build + polish</h3>
+              <p>We implement, optimize, and refine micro-interactions until it feels premium.</p>
+              <div class="step__tags">
+                <span class="chip chip--soft">Perf</span>
+                <span class="chip chip--soft">A11y</span>
+                <span class="chip chip--soft">QA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" role="listitem">
+            <div class="step__badge">04</div>
+            <div class="step__body">
+              <h3>Launch + learn</h3>
+              <p>We ship with tracking and a plan for iteration based on what users do.</p>
+              <div class="step__tags">
+                <span class="chip chip--soft">Analytics</span>
+                <span class="chip chip--soft">Roadmap</span>
+                <span class="chip chip--soft">Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split reveal">
+          <div class="split__left">
+            <h3>Testimonials</h3>
+            <p>Auto-advancing carousel with pause-on-hover, keyboard-friendly controls.</p>
+          </div>
+
+          <div class="carousel" aria-label="Testimonials">
+            <div class="carousel__viewport" id="carouselViewport">
+              <figure class="quote is-active">
+                <blockquote>
+                  “This feels like a $50k agency site—except it loads instantly. The motion is tasteful.”
+                </blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">SK</span>
+                  <div>
+                    <div class="quote__name">Sam K.</div>
+                    <div class="quote__role">Product Lead</div>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <figure class="quote">
+                <blockquote>
+                  “The command palette is such a flex. I’m stealing that for our internal tools.”
+                </blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">AM</span>
+                  <div>
+                    <div class="quote__name">Ayo M.</div>
+                    <div class="quote__role">Engineering Manager</div>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <figure class="quote">
+                <blockquote>
+                  “You nailed the ‘clean but not boring’ vibe. The details feel intentional.”
+                </blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">LN</span>
+                  <div>
+                    <div class="quote__name">Lina N.</div>
+                    <div class="quote__role">Founder</div>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="carousel__controls">
+              <button class="icon-btn" id="prevQuote" type="button" aria-label="Previous testimonial">←</button>
+              <div class="dots" role="tablist" aria-label="Testimonial dots">
+                <button class="dotbtn is-active" data-dot="0" aria-label="Testimonial 1"></button>
+                <button class="dotbtn" data-dot="1" aria-label="Testimonial 2"></button>
+                <button class="dotbtn" data-dot="2" aria-label="Testimonial 3"></button>
+              </div>
+              <button class="icon-btn" id="nextQuote" type="button" aria-label="Next testimonial">→</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Pricing</h2>
+          <p>Simple, transparent. Toggle monthly/yearly (with a real price swap).</p>
+        </div>
+
+        <div class="toggle reveal" aria-label="Billing toggle">
+          <span class="toggle__label" id="billMonthly">Monthly</span>
+          <button class="toggle__switch" id="billingToggle" type="button" aria-pressed="false" aria-label="Toggle yearly billing">
+            <span class="toggle__knob" aria-hidden="true"></span>
+          </button>
+          <span class="toggle__label" id="billYearly">Yearly <span class="pill pill--live">-15%</span></span>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <div class="price-card__head">
+              <h3>Starter</h3>
+              <p>Perfect for landing pages and launches.</p>
+            </div>
+            <div class="price-card__price">
+              <span class="price" data-price="900" data-price-year="765">$900</span>
+              <span class="per">/ project</span>
+            </div>
+            <ul class="checklist checklist--compact">
+              <li>1 responsive page</li>
+              <li>Basic SEO</li>
+              <li>Performance pass</li>
+            </ul>
+            <button class="btn btn--soft w-full" data-toast="Starter selected (demo)">Choose Starter</button>
+          </article>
+
+          <article class="price-card price-card--featured reveal" aria-label="Most popular">
+            <div class="price-card__badge">Most popular</div>
+            <div class="price-card__head">
+              <h3>Pro</h3>
+              <p>Product-ready design + build system.</p>
+            </div>
+            <div class="price-card__price">
+              <span class="price" data-price="2400" data-price-year="2040">$2400</span>
+              <span class="per">/ project</span>
+            </div>
+            <ul class="checklist checklist--compact">
+              <li>Up to 5 sections</li>
+              <li>Design tokens</li>
+              <li>Animations + a11y</li>
+              <li>Analytics events</li>
+            </ul>
+            <button class="btn btn--primary w-full" data-toast="Pro selected (demo)">Choose Pro</button>
+          </article>
+
+          <article class="price-card reveal">
+            <div class="price-card__head">
+              <h3>Scale</h3>
+              <p>For teams who need velocity.</p>
+            </div>
+            <div class="price-card__price">
+              <span class="price" data-price="5200" data-price-year="4420">$5200</span>
+              <span class="per">/ month</span>
+            </div>
+            <ul class="checklist checklist--compact">
+              <li>Design + dev pod</li>
+              <li>Weekly shipping</li>
+              <li>Backlog triage</li>
+              <li>Support SLA</li>
+            </ul>
+            <button class="btn btn--soft w-full" data-toast="Scale selected (demo)">Choose Scale</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>FAQ</h2>
+          <p>Accordion with smooth height animation and accessible states.</p>
+        </div>
+
+        <div class="faq reveal" role="region" aria-label="Frequently asked questions">
+          <button class="faq__item" aria-expanded="false">
+            <span class="faq__q">Is this really vanilla JS?</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__a" hidden>
+            Yep. No frameworks, no build step, no dependencies. Just clean HTML, modern CSS, and a small JS file.
+          </div>
+
+          <button class="faq__item" aria-expanded="false">
+            <span class="faq__q">Can I turn this into a multi-page site?</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__a" hidden>
+            Absolutely. Split sections into pages, keep the header/footer, and reuse the components. The CSS variables make theming easy.
+          </div>
+
+          <button class="faq__item" aria-expanded="false">
+            <span class="faq__q">Does it support reduced motion?</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__a" hidden>
+            Yes. It respects <code>prefers-reduced-motion</code> and will minimize animations automatically.
+          </div>
+
+          <button class="faq__item" aria-expanded="false">
+            <span class="faq__q">What’s the “command palette” for?</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__a" hidden>
+            Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump to any section, toggle theme, or open the demo modal. It’s just a fun, premium interaction.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Let’s build something crisp</h2>
+          <p>A real validated form with friendly feedback (no backend needed).</p>
+        </div>
+
+        <div class="contact">
+          <form class="form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+              <small class="error" data-error-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required />
+              <small class="error" data-error-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="budget">Budget</label>
+              <select id="budget" name="budget" required>
+                <option value="" selected disabled>Choose a range</option>
+                <option>$500 – $1,500</option>
+                <option>$1,500 – $5,000</option>
+                <option>$5,000+</option>
+              </select>
+              <small class="error" data-error-for="budget"></small>
+            </div>
+
+            <div class="field">
+              <label for="message">What are we building?</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+              <small class="error" data-error-for="message"></small>
+            </div>
+
+            <div class="form__row">
+              <label class="check">
+                <input type="checkbox" id="updates" />
+                <span>Send me occasional updates (max 1/month)</span>
+              </label>
+            </div>
+
+            <button class="btn btn--primary w-full" type="submit">
+              Send message
+              <span class="btn__spark" aria-hidden="true"></span>
+            </button>
+
+            <p class="form__hint">
+              Or press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type “theme” or “pricing”.
+            </p>
+          </form>
+
+          <aside class="aside reveal">
+            <div class="aside__card">
+              <h3>Fast answers</h3>
+              <p><strong>Typical response:</strong> within 24 hours.</p>
+              <p><strong>Timezone:</strong> Africa/Lagos friendly.</p>
+              <div class="aside__divider"></div>
+              <p class="muted">This is a demo site. Buttons trigger toasts and UI states.</p>
+            </div>
+
+            <div class="aside__card">
+              <h3>Newsletter</h3>
+              <p>Get one sharp idea each month. No spam.</p>
+              <form class="inline" id="newsletterForm">
+                <input type="email" name="newsEmail" placeholder="Email address" required />
+                <button class="btn btn--soft" type="submit">Join</button>
+              </form>
+              <small class="muted">Tip: hover the hero card for depth.</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--footer">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 2l1.7 6.2L20 10l-6.3 1.8L12 18l-1.7-6.2L4 10l6.3-1.8L12 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">Astra Studio</span>
+        </div>
+        <p class="muted">A polished UI demo built in vanilla HTML/CSS/JS.</p>
+      </div>
+
+      <div class="footer__links" aria-label="Footer links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer__meta">
+        <span class="muted">© <span id="year"></span> Astra Studio</span>
+        <button class="link" id="backToTop" type="button">Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Launch demo modal">
+    <div class="modal__overlay" data-close="true"></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <h3>Launch demo</h3>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <p class="muted">
+          This “demo launch” simulates a product onboarding. It’s just UI—no backend.
+        </p>
+
+        <div class="wizard" id="wizard">
+          <div class="wizard__steps" aria-label="Wizard steps">
+            <button class="wizard__step is-active" data-step="0" type="button">1</button>
+            <button class="wizard__step" data-step="1" type="button">2</button>
+            <button class="wizard__step" data-step="2" type="button">3</button>
+          </div>
+
+          <div class="wizard__panel is-active" data-panel="0">
+            <h4>Choose a vibe</h4>
+            <div class="choices">
+              <button class="choice is-selected" data-choice="Calm" type="button">Calm</button>
+              <button class="choice" data-choice="Bold" type="button">Bold</button>
+              <button class="choice" data-choice="Playful" type="button">Playful</button>
+            </div>
+            <p class="muted">Your choice changes the accent glow subtly.</p>
+          </div>
+
+          <div class="wizard__panel" data-panel="1" hidden>
+            <h4>Pick a goal</h4>
+            <div class="choices">
+              <button class="choice is-selected" data-choice="Launch" type="button">Launch</button>
+              <button class="choice" data-choice="MVP" type="button">MVP</button>
+              <button class="choice" data-choice="Growth" type="button">Growth</button>
+            </div>
+            <p class="muted">We’ll tailor the “demo output” accordingly.</p>
+          </div>
+
+          <div class="wizard__panel" data-panel="2" hidden>
+            <h4>Ready</h4>
+            <p class="muted">Press finish to generate a tiny “plan” toast.</p>
+            <div class="mini-plan" id="miniPlan" aria-live="polite">
+              <div><span class="pill pill--ghost">Vibe</span> <strong id="planVibe">Calm</strong></div>
+              <div><span class="pill pill--ghost">Goal</span> <strong id="planGoal">Launch</strong></div>
+              <div><span class="pill pill--ghost">Speed</span> <strong>Fast</strong></div>
+            </div>
+          </div>
+
+          <div class="wizard__actions">
+            <button class="btn btn--soft" id="wizardBack" type="button">Back</button>
+            <button class="btn btn--primary" id="wizardNext" type="button">
+              Next
+              <span class="btn__spark" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__overlay" data-close="true"></div>
+    <div class="palette__panel" role="document">
+      <div class="palette__top">
+        <div class="palette__icon" aria-hidden="true">⌘</div>
+        <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command… (e.g. pricing, theme, contact)" aria-label="Command input" />
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <div class="palette__list" id="paletteList" role="listbox" aria-label="Commands"></div>
+      <div class="palette__hint muted">Use ↑ ↓ to navigate, Enter to run.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
